@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="pl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TwójDom.com — Artykuły Domowe</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    .font-body { font-family: 'DM Sans', sans-serif; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .anim-fade-up { animation: fadeUp 0.8s ease both; }
+    .anim-fade-up-d1 { animation: fadeUp 0.8s ease 0.15s both; }
+    .anim-fade-up-d2 { animation: fadeUp 0.8s ease 0.3s both; }
+    .anim-fade-up-d3 { animation: fadeUp 0.8s ease 0.45s both; }
+    .anim-scale-in { animation: scaleIn 0.7s ease both; }
+    .product-card:hover .product-img {
+      transform: scale(1.06);
+    }
+    .product-img { transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .btn-glow:hover { box-shadow: 0 0 30px rgba(var(--accent-rgb), 0.4); }
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .grain-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 50; opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body">
+  <div id="app-wrapper" class="w-full h-full overflow-auto" style="background-color: #0a0a0a; color: #f0ece4;">
+   <div class="grain-overlay"></div><!-- NAV -->
+   <nav class="fixed top-0 left-0 w-full z-40 backdrop-blur-md" style="background: rgba(10,10,10,0.85); border-bottom: 1px solid rgba(240,236,228,0.08);">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+     <a href="#" class="font-display text-2xl font-bold tracking-wide" id="nav-logo" style="color: #4a7c59;">TwójDom</a>
+     <div class="hidden md:flex items-center gap-8 text-sm tracking-widest uppercase" style="color: #f0ece4; opacity: 0.7;">
+      <a href="#features" class="hover:opacity-100 transition-opacity">O nas</a> <a href="#products" class="hover:opacity-100 transition-opacity">Produkty</a> <a href="#testimonials" class="hover:opacity-100 transition-opacity">Opinie</a>
+     </div><button id="mobile-menu-btn" class="md:hidden" style="color: #f0ece4;" aria-label="Menu"> <i data-lucide="menu" style="width:24px;height:24px;"></i> </button>
+    </div><!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 text-sm tracking-widest uppercase flex flex-col gap-4" style="color: #f0ece4; opacity: 0.7;">
+     <a href="#features">O nas</a> <a href="#products">Produkty</a> <a href="#testimonials">Opinie</a>
+    </div>
+   </nav><!-- HERO -->
+   <header class="relative w-full flex items-center justify-center text-center px-6 pt-32 pb-24 md:pt-44 md:pb-36 overflow-hidden">
+    <!-- Diagonal accent -->
+    <div class="absolute top-0 right-0 w-1/2 h-full opacity-10" style="background: linear-gradient(135deg, #c9a96e 0%, transparent 60%);"></div>
+    <div class="absolute bottom-0 left-0 w-72 h-72 rounded-full opacity-5" style="background: radial-gradient(circle, #c9a96e, transparent 70%);"></div>
+    <div class="relative z-10 max-w-4xl mx-auto">
+     <p class="text-xs tracking-[0.4em] uppercase mb-6 anim-fade-up" style="color: #c9a96e;">Kolekcja 2024</p>
+     <h1 id="hero-title" class="font-display text-4xl sm:text-5xl md:text-7xl font-800 leading-tight mb-6 anim-fade-up-d1" style="color: #f0ece4;">Stwórz swoje<br>
+       idealne wnętrze</h1>
+     <p id="hero-subtitle" class="text-base md:text-lg max-w-xl mx-auto mb-10 anim-fade-up-d2" style="color: #f0ece4; opacity: 0.6;">Najlepsze artykuły domowe, meble i akcesoria do urządzenia domu marzeń.</p>
+     <div class="flex flex-col sm:flex-row gap-4 justify-center anim-fade-up-d3">
+      <a href="#products" id="cta-btn" class="btn-glow inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-semibold tracking-wider uppercase rounded-none transition-all duration-300" style="background-color: #c9a96e; color: #0a0a0a; --accent-rgb: 201,169,110;"> <span id="cta-btn-text">Przeglądaj produkty</span> <i data-lucide="arrow-right" style="width:16px;height:16px;"></i> </a> <a href="#features" class="inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-semibold tracking-wider uppercase border rounded-none transition-all duration-300 hover:bg-white/5" style="border-color: rgba(240,236,228,0.2); color: #f0ece4;"> Dowiedz się więcej </a>
+     </div>
+    </div>
+   </header><!-- MARQUEE -->
+   <div class="w-full overflow-hidden py-5" style="border-top: 1px solid rgba(240,236,228,0.06); border-bottom: 1px solid rgba(240,236,228,0.06);">
+    <div class="flex gap-12 animate-[marquee_20s_linear_infinite] whitespace-nowrap text-xs tracking-[0.3em] uppercase" style="color: #c9a96e; opacity: 0.5;">
+     <span>✦ Darmowa dostawa od 200 zł</span><span>✦ Gwarancja 2 lat</span><span>✦ Najlepsze ceny</span><span>✦ Szybka wysyłka</span> <span>✦ Darmowa dostawa od 200 zł</span><span>✦ Gwarancja 2 lat</span><span>✦ Najlepsze ceny</span><span>✦ Szybka wysyłka</span>
+    </div>
+    <style>@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}</style>
+   </div><!-- FEATURES -->
+   <section id="features" class="w-full max-w-7xl mx-auto px-6 py-24 md:py-32">
+    <div class="text-center mb-16 reveal">
+     <p class="text-xs tracking-[0.4em] uppercase mb-4" style="color: #c9a96e;">Nasze wartości</p>
+     <h2 id="features-title" class="font-display text-3xl md:text-5xl font-bold" style="color: #f0ece4;">Dlaczego wybierają nas?</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+     <div class="reveal p-8 rounded-sm text-center group hover:scale-[1.02] transition-transform duration-300" style="background: rgba(240,236,228,0.03); border: 1px solid rgba(240,236,228,0.06);">
+      <div class="w-14 h-14 mx-auto mb-6 flex items-center justify-center rounded-full" style="background: rgba(201,169,110,0.1);">
+       <i data-lucide="gem" style="width:24px;height:24px;color:#c9a96e;"></i>
+      </div>
+      <h3 class="font-display text-xl font-semibold mb-3" style="color: #f0ece4;">Najwyższa jakość</h3>
+      <p class="text-sm leading-relaxed" style="color: #f0ece4; opacity: 0.5;">Certyfikowane produkty od renomowanych marek, które wytrzymają lata użytkowania.</p>
+     </div>
+     <div class="reveal p-8 rounded-sm text-center group hover:scale-[1.02] transition-transform duration-300" style="background: rgba(240,236,228,0.03); border: 1px solid rgba(240,236,228,0.06);">
+      <div class="w-14 h-14 mx-auto mb-6 flex items-center justify-center rounded-full" style="background: rgba(201,169,110,0.1);">
+       <i data-lucide="truck" style="width:24px;height:24px;color:#c9a96e;"></i>
+      </div>
+      <h3 class="font-display text-xl font-semibold mb-3" style="color: #f0ece4;">Szybka dostawa</h3>
+      <p class="text-sm leading-relaxed" style="color: #f0ece4; opacity: 0.5;">Wysyłka w 24h do całej Polski. Bezpłatny transport dla zamówień powyżej 200 zł.</p>
+     </div>
+     <div class="reveal p-8 rounded-sm text-center group hover:scale-[1.02] transition-transform duration-300" style="background: rgba(240,236,228,0.03); border: 1px solid rgba(240,236,228,0.06);">
+      <div class="w-14 h-14 mx-auto mb-6 flex items-center justify-center rounded-full" style="background: rgba(201,169,110,0.1);">
+       <i data-lucide="shield-check" style="width:24px;height:24px;color:#c9a96e;"></i>
+      </div>
+      <h3 class="font-display text-xl font-semibold mb-3" style="color: #f0ece4;">Gwarancja zadowolenia</h3>
+      <p class="text-sm leading-relaxed" style="color: #f0ece4; opacity: 0.5;">30 dni na zwrot bez pytań i 2-letnia gwarancja na większość produktów.</p>
+     </div>
+    </div>
+   </section><!-- SALES & PROMOTIONS -->
+   <section id="sales" class="w-full max-w-7xl mx-auto px-6 py-24 md:py-32">
+    <div class="text-center mb-16 reveal">
+     <p class="text-xs tracking-[0.4em] uppercase mb-4" style="color: #c9a96e;">Oferta limitowana</p>
+     <h2 id="sales-title" class="font-display text-3xl md:text-5xl font-bold" style="color: #f0ece4;">Sale i Promocje</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-full mx-auto"><!-- Sale Item 1 (Szafa Drewniana) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -25%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="cabinet" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Szafa Drewniana</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Drewno dębowe · 2 drzwi</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">899 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">1199 zł</p>
+      </div>
+     </div><!-- Sale Item 2 (Krzesło do Kuchni) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -23%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="chair" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Krzesło do Kuchni</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Metal · Tapicerka · Wygodne</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">108 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">140 zł</p>
+      </div>
+     </div><!-- Sale Item 3 (Lampa Nocna LED) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -34%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center relative p-6">
+        <svg viewbox="0 0 200 300" class="w-full h-full max-w-[120px]" xmlns="http://www.w3.org/2000/svg">
+         <!-- Glow effect --> <defs>
+          <filter id="glow">
+           <fegaussianblur stddeviation="3" result="coloredBlur" />
+           <femerge>
+            <femergenode in="coloredBlur" />
+            <femergenode in="SourceGraphic" />
+           </femerge>
+          </filter>
+          <radialgradient id="lampGlow" cx="50%" cy="30%">
+           <stop offset="0%" style="stop-color:#ffd700;stop-opacity:0.8" />
+           <stop offset="100%" style="stop-color:#c9a96e;stop-opacity:0" />
+          </radialgradient>
+         </defs> <!-- Light bulb glow --> <circle cx="100" cy="60" r="45" fill="url(#lampGlow)" opacity="0.6" /> <!-- Bulb glass --> <ellipse cx="100" cy="65" rx="28" ry="32" fill="#ffd700" opacity="0.9" filter="url(#glow)" /> <!-- Bulb highlight --> <ellipse cx="92" cy="50" rx="10" ry="12" fill="#ffff99" opacity="0.6" /> <!-- Bulb base --> <rect x="92" y="95" width="16" height="8" fill="#c9a96e" rx="1" /> <!-- Metal spiral --> <path d="M 95 103 Q 98 105 100 107 Q 102 105 105 103" stroke="#c9a96e" stroke-width="1.5" fill="none" /> <!-- Neck --> <rect x="88" y="110" width="24" height="15" fill="#8b7355" rx="2" /> <!-- Stand/Base --> <rect x="75" y="125" width="50" height="12" fill="#5a4a3a" rx="2" /> <!-- Decorative base pattern --> <circle cx="85" cy="131" r="2" fill="#c9a96e" opacity="0.7" /> <circle cx="100" cy="131" r="2" fill="#c9a96e" opacity="0.7" /> <circle cx="115" cy="131" r="2" fill="#c9a96e" opacity="0.7" /> <!-- Power cord --> <path d="M 100 137 Q 105 160 108 200" stroke="#3a3a3a" stroke-width="2" fill="none" /> <!-- Cord plug hint --> <rect x="105" y="195" width="6" height="12" fill="#5a5a5a" />
+        </svg>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Lampa Nocna LED</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Drewno naturalne · Dotykowa · USB-C</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">198 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">299 zł</p>
+      </div>
+     </div><!-- Sale Item 4 (Pufa Siedzisko) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -23%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="square" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Pufa Worek Fotel</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Wodoporny · Miękki · Ergonomiczny</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">200 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">260 zł</p>
+      </div>
+     </div><!-- Sale Item 5 (Stolik Szklany) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -14%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="table" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Stolik Szklany</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Szkło · Metal · Nowoczesny</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">300 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">350 zł</p>
+      </div>
+     </div><!-- Sale Item 6 (Regał Ścienny) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -18%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="layers" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Regał Ścienny</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Drewno · 3 półki · Stabilny</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">249 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">299 zł</p>
+      </div>
+     </div><!-- Sale Item 7 (Zasłony Dekoracyjne) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -20%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="curtains" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Zasłony Dekoracyjne</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Bawełna · 2 m · Eleganckie</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">119 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">149 zł</p>
+      </div>
+     </div><!-- Sale Item 8 (Lustro Podłużne) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -22%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="square" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Lustro Podłużne</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Szkło · Rama drewna · 150x50</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">279 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">359 zł</p>
+      </div>
+     </div><!-- Sale Item 9 (Dywan Nowoczesny) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -25%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="grid-3x3" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Dywan Nowoczesny</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Wełna · 200x300 · Szary</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">449 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">599 zł</p>
+      </div>
+     </div><!-- Sale Item 10 (Poduszki Dekoracyjne) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -30%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="square" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Poduszki Dekoracyjne</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Zestaw 4 szt · Bawełna · Kolorowe</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">139 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">199 zł</p>
+      </div>
+     </div><!-- Sale Item 11 (Stolik Kawowy) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -16%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="table" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Stolik Kawowy</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Drewno · Szkło · Przechowywanie</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">349 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">419 zł</p>
+      </div>
+     </div><!-- Sale Item 12 (Lampka Nocna) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -28%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="lamp" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Lampka Nocna</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Ceramika · USB · 3 kolory</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">89 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">129 zł</p>
+      </div>
+     </div><!-- Sale Item 13 (Półka Narożna) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -19%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="corner-down-right" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Półka Narożna</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Drewno · 2 poziomy · Minimalistyczna</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">169 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">209 zł</p>
+      </div>
+     </div><!-- Sale Item 14 (Obraz Canvas) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -24%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="image" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Obraz Canvas</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Tryptyk · Nowoczesny · 120x40</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">189 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">249 zł</p>
+      </div>
+     </div><!-- Sale Item 15 (Organizator Biurka) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -31%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="grid-3x3" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Organizator Biurka</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Drewno bambusowe · Praktyczny · 5 przegródek</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">59 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">89 zł</p>
+      </div>
+     </div><!-- Sale Item 16 (Kosz do Przechowywania) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -21%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="box" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Kosz do Przechowywania</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Rattan · 3 rozmiary · Naturalne</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">129 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">159 zł</p>
+      </div>
+     </div><!-- Sale Item 17 (Wieszak Ścienny) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -35%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="hook" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Wieszak Ścienny</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Metal · 6 haczyków · Nowoczesny</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">49 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">79 zł</p>
+      </div>
+     </div><!-- Sale Item 18 (Lustro Okrągłe) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -26%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="circle" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Lustro Okrągłe</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Rama drewniana · Ø60 cm · Złote elementy</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">219 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">299 zł</p>
+      </div>
+     </div><!-- Sale Item 19 (Stolik Pomocniczy) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -17%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="table" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Stolik Pomocniczy</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Drewno naturalne · Metalowe nóżki · Kompaktowy</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">179 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">219 zł</p>
+      </div>
+     </div><!-- Sale Item 20 (Dekoracyjne Wazoniki) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -29%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="flower-2" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Dekoracyjne Wazoniki</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Zestaw 3 szt · Ceramika · Minimalistyczne</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">99 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">139 zł</p>
+      </div>
+     </div><!-- Sale Item 21 (Kocyk Dekoracyjny) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -23%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="layers" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Kocyk Dekoracyjny</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Bawełna · 150x200 · Prążkowany</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">129 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">169 zł</p>
+      </div>
+     </div><!-- Sale Item 22 (Lampion Drewniany) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -32%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="lamp" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Lampion Drewniany</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Drewno · Szklany wstaw · Naturalne</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">69 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">99 zł</p>
+      </div>
+     </div><!-- Sale Item 23 (Panel Sufitowy) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -20%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="grid-3x3" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Panel Sufitowy</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Akustyczny · Białe · 60x60</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">159 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">199 zł</p>
+      </div>
+     </div><!-- Sale Item 24 (Gancz Metalowy) -->
+     <div class="product-card reveal group relative cursor-pointer">
+      <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+       -27%
+      </div>
+      <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+       <div class="product-img w-full h-full flex items-center justify-center">
+        <i data-lucide="corner-down-right" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+       </div>
+       <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+        <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+       </div>
+      </div>
+      <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Gancz Metalowy</h3>
+      <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Metal · Czarny · Stabilny</p>
+      <div class="flex items-center gap-3">
+       <p class="text-base font-semibold" style="color: #c9a96e;">139 zł</p>
+       <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">189 zł</p>
+      </div><!-- Sale Item 25 (Stolik Nocny) -->
+      <div class="product-card reveal group relative cursor-pointer">
+       <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+        -24%
+       </div>
+       <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+        <div class="product-img w-full h-full flex items-center justify-center">
+         <i data-lucide="table" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+        </div>
+        <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+         <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+        </div>
+       </div>
+       <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Stolik Nocny</h3>
+       <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Drewno · 1 szuflada · Minimalistyczny</p>
+       <div class="flex items-center gap-3">
+        <p class="text-base font-semibold" style="color: #c9a96e;">189 zł</p>
+        <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">249 zł</p>
+       </div>
+      </div><!-- Sale Item 26 (Pouf Okrągły) -->
+      <div class="product-card reveal group relative cursor-pointer">
+       <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+        -28%
+       </div>
+       <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+        <div class="product-img w-full h-full flex items-center justify-center">
+         <i data-lucide="square" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+        </div>
+        <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+         <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+        </div>
+       </div>
+       <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Pouf Okrągły</h3>
+       <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Velvet · Piankowy · Wygodny</p>
+       <div class="flex items-center gap-3">
+        <p class="text-base font-semibold" style="color: #c9a96e;">159 zł</p>
+        <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">219 zł</p>
+       </div>
+      </div><!-- Sale Item 27 (Półka Pływająca) -->
+      <div class="product-card reveal group relative cursor-pointer">
+       <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+        -22%
+       </div>
+       <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+        <div class="product-img w-full h-full flex items-center justify-center">
+         <i data-lucide="layers" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+        </div>
+        <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+         <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+        </div>
+       </div>
+       <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Półka Pływająca</h3>
+       <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Drewno dębowe · 80 cm · Mocna</p>
+       <div class="flex items-center gap-3">
+        <p class="text-base font-semibold" style="color: #c9a96e;">129 zł</p>
+        <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">169 zł</p>
+       </div>
+      </div><!-- Sale Item 28 (Lustro Ścienne) -->
+      <div class="product-card reveal group relative cursor-pointer">
+       <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+        -18%
+       </div>
+       <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+        <div class="product-img w-full h-full flex items-center justify-center">
+         <i data-lucide="rectangle" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+        </div>
+        <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+         <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+        </div>
+       </div>
+       <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Lustro Ścienne</h3>
+       <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Rama czarna · 90x60 cm · Nowoczesne</p>
+       <div class="flex items-center gap-3">
+        <p class="text-base font-semibold" style="color: #c9a96e;">249 zł</p>
+        <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">309 zł</p>
+       </div>
+      </div><!-- Sale Item 29 (Lampa Stojąca) -->
+      <div class="product-card reveal group relative cursor-pointer">
+       <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+        -33%
+       </div>
+       <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+        <div class="product-img w-full h-full flex items-center justify-center">
+         <i data-lucide="lamp" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+        </div>
+        <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+         <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+        </div>
+       </div>
+       <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Lampa Stojąca</h3>
+       <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Metal · Lniana tkanina · 160 cm</p>
+       <div class="flex items-center gap-3">
+        <p class="text-base font-semibold" style="color: #c9a96e;">219 zł</p>
+        <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">319 zł</p>
+       </div>
+      </div><!-- Sale Item 30 (Dywanik Wejściowy) -->
+      <div class="product-card reveal group relative cursor-pointer">
+       <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+        -25%
+       </div>
+       <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+        <div class="product-img w-full h-full flex items-center justify-center">
+         <i data-lucide="grid-3x3" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+        </div>
+        <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+         <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+        </div>
+       </div>
+       <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Dywanik Wejściowy</h3>
+       <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Kokos · 60x40 cm · Naturalne</p>
+       <div class="flex items-center gap-3">
+        <p class="text-base font-semibold" style="color: #c9a96e;">59 zł</p>
+        <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">79 zł</p>
+       </div>
+      </div><!-- Sale Item 31 (Komoda Drewniana) -->
+      <div class="product-card reveal group relative cursor-pointer">
+       <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+        -20%
+       </div>
+       <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+        <div class="product-img w-full h-full flex items-center justify-center">
+         <i data-lucide="cabinet" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+        </div>
+        <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+         <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+        </div>
+       </div>
+       <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Komoda Drewniana</h3>
+       <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Drewno naturalne · 4 szuflady · Elegancka</p>
+       <div class="flex items-center gap-3">
+        <p class="text-base font-semibold" style="color: #c9a96e;">549 zł</p>
+        <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">689 zł</p>
+       </div>
+      </div><!-- Sale Item 32 (Fotele Relaksacyjne) -->
+      <div class="product-card reveal group relative cursor-pointer">
+       <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+        -19%
+       </div>
+       <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+        <div class="product-img w-full h-full flex items-center justify-center">
+         <i data-lucide="chair" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+        </div>
+        <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+         <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+        </div>
+       </div>
+       <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Fotele Relaksacyjne</h3>
+       <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Velvet · Funkcja masażu · Wygodne</p>
+       <div class="flex items-center gap-3">
+        <p class="text-base font-semibold" style="color: #c9a96e;">799 zł</p>
+        <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">989 zł</p>
+       </div>
+      </div><!-- Sale Item 33 (Panele Ścienne 3D) -->
+      <div class="product-card reveal group relative cursor-pointer">
+       <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+        -29%
+       </div>
+       <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+        <div class="product-img w-full h-full flex items-center justify-center">
+         <i data-lucide="grid-3x3" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+        </div>
+        <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+         <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+        </div>
+       </div>
+       <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Panele Ścienne 3D</h3>
+       <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">PVC · Samoprzylepne · Eleganckie</p>
+       <div class="flex items-center gap-3">
+        <p class="text-base font-semibold" style="color: #c9a96e;">289 zł</p>
+        <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">409 zł</p>
+       </div>
+      </div><!-- Sale Item 34 (Stolnica Kuchenna) -->
+      <div class="product-card reveal group relative cursor-pointer">
+       <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+        -15%
+       </div>
+       <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+        <div class="product-img w-full h-full flex items-center justify-center">
+         <i data-lucide="table" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+        </div>
+        <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+         <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+        </div>
+       </div>
+       <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Stolnica Kuchenna</h3>
+       <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Laminat · 150x60 cm · Wytrzymała</p>
+       <div class="flex items-center gap-3">
+        <p class="text-base font-semibold" style="color: #c9a96e;">399 zł</p>
+        <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">469 zł</p>
+       </div>
+      </div><!-- Sale Item 35 (Łóżko Metalowe) -->
+      <div class="product-card reveal group relative cursor-pointer">
+       <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+        -21%
+       </div>
+       <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+        <div class="product-img w-full h-full flex items-center justify-center">
+         <i data-lucide="square" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+        </div>
+        <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+         <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+        </div>
+       </div>
+       <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Łóżko Metalowe</h3>
+       <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Metal · 160x200 · Industrialne</p>
+       <div class="flex items-center gap-3">
+        <p class="text-base font-semibold" style="color: #c9a96e;">899 zł</p>
+        <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">1139 zł</p>
+       </div>
+      </div><!-- Sale Item 36 (Szyny LED) -->
+      <div class="product-card reveal group relative cursor-pointer">
+       <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+        -30%
+       </div>
+       <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+        <div class="product-img w-full h-full flex items-center justify-center">
+         <i data-lucide="zap" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+        </div>
+        <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+         <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+        </div>
+       </div>
+       <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Szyny LED</h3>
+       <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">RGB · Zdalne sterowanie · 5 m</p>
+       <div class="flex items-center gap-3">
+        <p class="text-base font-semibold" style="color: #c9a96e;">139 zł</p>
+        <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">199 zł</p>
+       </div>
+      </div><!-- Sale Item 37 (Regał Biurowy) -->
+      <div class="product-card reveal group relative cursor-pointer">
+       <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+        -17%
+       </div>
+       <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+        <div class="product-img w-full h-full flex items-center justify-center">
+         <i data-lucide="layers" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+        </div>
+        <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+         <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+        </div>
+       </div>
+       <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Regał Biurowy</h3>
+       <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Metal · 5 półek · Przenośny</p>
+       <div class="flex items-center gap-3">
+        <p class="text-base font-semibold" style="color: #c9a96e;">279 zł</p>
+        <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">339 zł</p>
+       </div>
+      </div><!-- Sale Item 38 (Sofa Rozkładana) -->
+      <div class="product-card reveal group relative cursor-pointer">
+       <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+        -26%
+       </div>
+       <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+        <div class="product-img w-full h-full flex items-center justify-center">
+         <i data-lucide="square" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+        </div>
+        <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+         <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+        </div>
+       </div>
+       <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Sofa Rozkładana</h3>
+       <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Len · 200 cm · Wygodna</p>
+       <div class="flex items-center gap-3">
+        <p class="text-base font-semibold" style="color: #c9a96e;">1199 zł</p>
+        <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">1599 zł</p>
+       </div>
+      </div><!-- Sale Item 39 (Kurtyny Zaciemniające) -->
+      <div class="product-card reveal group relative cursor-pointer">
+       <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+        -23%
+       </div>
+       <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+        <div class="product-img w-full h-full flex items-center justify-center">
+         <i data-lucide="curtains" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+        </div>
+        <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+         <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+        </div>
+       </div>
+       <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Kurtyny Zaciemniające</h3>
+       <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Czarne · 2 szt · 140x250</p>
+       <div class="flex items-center gap-3">
+        <p class="text-base font-semibold" style="color: #c9a96e;">169 zł</p>
+        <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">219 zł</p>
+       </div>
+      </div><!-- Sale Item 40 (Biurko Gabinetowe) -->
+      <div class="product-card reveal group relative cursor-pointer">
+       <div class="absolute top-5 right-5 px-4 py-2 text-sm font-bold rounded-none tracking-wider" style="background: #c9a96e; color: #0a0a0a; z-index: 10;">
+        -25%
+       </div>
+       <div class="relative overflow-hidden rounded-sm mb-5" style="background: linear-gradient(145deg, #1a1714 0%, #2a2520 100%); aspect-ratio: 3/4;">
+        <div class="product-img w-full h-full flex items-center justify-center">
+         <i data-lucide="table" style="width:50px;height:50px;color:#c9a96e;opacity:0.3;"></i>
+        </div>
+        <div class="absolute inset-0 flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));">
+         <button class="w-full py-3 text-xs tracking-widest uppercase font-semibold transition-colors" style="background: #c9a96e; color: #0a0a0a;">Dodaj do koszyka</button>
+        </div>
+       </div>
+       <h3 class="font-display text-lg font-semibold mb-1" style="color: #f0ece4;">Biurko Gabinetowe</h3>
+       <p class="text-sm mb-3" style="color: #f0ece4; opacity: 0.4;">Drewno · 120x60 · Praktyczne</p>
+       <div class="flex items-center gap-3">
+        <p class="text-base font-semibold" style="color: #c9a96e;">359 zł</p>
+        <p class="text-sm" style="color: #f0ece4; opacity: 0.4; text-decoration: line-through;">479 zł</p>
+       </div>
+      </div>
+     </div><!-- Banner Promocyjny -->
+     <div class="reveal mt-16 p-8 md:p-12 rounded-sm text-center" style="background: linear-gradient(135deg, rgba(201,169,110,0.15) 0%, rgba(201,169,110,0.05) 100%); border: 1px solid rgba(201,169,110,0.2);">
+      <p class="text-xs tracking-[0.4em] uppercase mb-3" style="color: #c9a96e;">Dodatkowa oferta</p>
+      <h3 class="font-display text-2xl md:text-3xl font-bold mb-3" style="color: #f0ece4;">Zużytkownicy newslettera otrzymują</h3>
+      <p class="text-lg font-semibold mb-5" style="color: #c9a96e;">Dodatkowe 15% zniżki</p>
+      <p class="text-sm mb-6" style="color: #f0ece4; opacity: 0.6;">Zapisz się, aby otrzymać kod promocyjny do wszystkich artykułów w sprzedaży!</p>
+     </div>
+    </div>
+   </section><!-- TESTIMONIALS -->
+   <section id="testimonials" class="w-full py-24 md:py-32" style="background: rgba(240,236,228,0.02);">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="text-center mb-16 reveal">
+      <p class="text-xs tracking-[0.4em] uppercase mb-4" style="color: #c9a96e;">Opinie</p>
+      <h2 class="font-display text-3xl md:text-5xl font-bold" style="color: #f0ece4;">Co mówią klienci</h2>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+      <div class="reveal p-8 rounded-sm" style="border: 1px solid rgba(240,236,228,0.06);">
+       <div class="flex gap-1 mb-5">
+        <i data-lucide="star" style="width:16px;height:16px;color:#c9a96e;fill:#c9a96e;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#c9a96e;fill:#c9a96e;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#c9a96e;fill:#c9a96e;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#c9a96e;fill:#c9a96e;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#c9a96e;fill:#c9a96e;"></i>
+       </div>
+       <p class="text-sm leading-relaxed mb-6" style="color: #f0ece4; opacity: 0.6;">"Sofa, którą zamówiłem, to najlepszy zakup! Przytulna, trwała i pięknie wygląda w moim salonie. Polecam!"</p>
+       <p class="font-display font-semibold text-sm" style="color: #f0ece4;">Marek J.</p>
+       <p class="text-xs mt-1" style="color: #c9a96e;">Zweryfikowany zakup</p>
+      </div>
+      <div class="reveal p-8 rounded-sm" style="border: 1px solid rgba(240,236,228,0.06);">
+       <div class="flex gap-1 mb-5">
+        <i data-lucide="star" style="width:16px;height:16px;color:#c9a96e;fill:#c9a96e;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#c9a96e;fill:#c9a96e;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#c9a96e;fill:#c9a96e;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#c9a96e;fill:#c9a96e;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#c9a96e;fill:#c9a96e;"></i>
+       </div>
+       <p class="text-sm leading-relaxed mb-6" style="color: #f0ece4; opacity: 0.6;">"Lampa drewniana dodała ciepła mojemu pokojowi. Szybka dostawa i świetna obsługa. Kupuję znowu!"</p>
+       <p class="font-display font-semibold text-sm" style="color: #f0ece4;">Agnieszka W.</p>
+       <p class="text-xs mt-1" style="color: #c9a96e;">Stała klientka</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- NEWSLETTER -->
+   <section class="w-full max-w-3xl mx-auto px-6 py-24 text-center reveal">
+    <p class="text-xs tracking-[0.4em] uppercase mb-4" style="color: #c9a96e;">Newsletter</p>
+    <h2 class="font-display text-2xl md:text-4xl font-bold mb-4" style="color: #f0ece4;">Bądź na bieżąco</h2>
+    <p class="text-sm mb-8" style="color: #f0ece4; opacity: 0.5;">Zapisz się i otrzymaj 10% zniżki na pierwsze zamówienie.</p>
+    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+     <label for="email-input" class="sr-only">Adres email</label> <input id="email-input" type="email" placeholder="Twój adres email" required class="flex-1 px-5 py-4 text-sm rounded-none outline-none" style="background: rgba(240,236,228,0.05); border: 1px solid rgba(240,236,228,0.1); color: #f0ece4;"> <button type="submit" class="px-8 py-4 text-xs tracking-widest uppercase font-semibold rounded-none transition-all duration-300 btn-glow" style="background: #c9a96e; color: #0a0a0a; --accent-rgb: 201,169,110;">Zapisz się</button>
+    </form>
+    <p id="newsletter-msg" class="text-sm mt-4 hidden" style="color: #c9a96e;"></p>
+   </section><!-- FOOTER -->
+   <footer class="w-full py-12 px-6" style="border-top: 1px solid rgba(240,236,228,0.06);">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+     <p id="footer-text" class="text-xs tracking-wider" style="color: #f0ece4; opacity: 0.3;">© 2024 TwójDom.com. Wszystkie prawa zastrzeżone.</p>
+     <div class="flex gap-6">
+      <a href="#" class="transition-opacity hover:opacity-100" style="opacity: 0.3; color: #f0ece4;" aria-label="Instagram"><i data-lucide="instagram" style="width:18px;height:18px;"></i></a> <a href="#" class="transition-opacity hover:opacity-100" style="opacity: 0.3; color: #f0ece4;" aria-label="Facebook"><i data-lucide="facebook" style="width:18px;height:18px;"></i></a> <a href="#" class="transition-opacity hover:opacity-100" style="opacity: 0.3; color: #f0ece4;" aria-label="Twitter"><i data-lucide="twitter" style="width:18px;height:18px;"></i></a>
+     </div>
+    </div>
+   </footer>
+   <script>
+  const defaultConfig = {
+    background_color: '#0a0a0a',
+    surface_color: '#1a1714',
+    text_color: '#f0ece4',
+    primary_action_color: '#c9a96e',
+    secondary_action_color: '#f0ece4',
+    font_family: 'Playfair Display',
+    font_size: 16,
+    hero_title: 'Odkryj luksus<br>w każdym detalu',
+    hero_subtitle: 'Starannie wyselekcjonowane produkty najwyższej jakości, które zmienią Twoje codzienne doświadczenia.',
+    cta_text: 'Odkryj kolekcję',
+    features_title: 'Dlaczego wybierają nas?',
+    products_title: 'Nasze bestsellery',
+    sales_title: 'Sale i Promocje',
+    footer_text: '© 2024 TwójDom.com. Wszystkie prawa zastrzeżone.'
+  };
+
+  function applyConfig(config) {
+    const bg = config.background_color || defaultConfig.background_color;
+    const surface = config.surface_color || defaultConfig.surface_color;
+    const text = config.text_color || defaultConfig.text_color;
+    const accent = config.primary_action_color || defaultConfig.primary_action_color;
+    const secondary = config.secondary_action_color || defaultConfig.secondary_action_color;
+    const font = config.font_family || defaultConfig.font_family;
+    const size = config.font_size || defaultConfig.font_size;
+
+    const wrapper = document.getElementById('app-wrapper');
+    wrapper.style.backgroundColor = bg;
+    wrapper.style.color = text;
+
+    document.getElementById('nav-logo').style.color = accent;
+
+    document.getElementById('hero-title').innerHTML = config.hero_title || defaultConfig.hero_title;
+    document.getElementById('hero-title').style.color = text;
+    document.getElementById('hero-title').style.fontFamily = `${font}, Georgia, serif`;
+    document.getElementById('hero-title').style.fontSize = `${size * 3.5}px`;
+
+    document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+    document.getElementById('hero-subtitle').style.color = text;
+    document.getElementById('hero-subtitle').style.fontSize = `${size}px`;
+
+    const ctaBtn = document.getElementById('cta-btn');
+    ctaBtn.style.backgroundColor = accent;
+    ctaBtn.style.color = bg;
+    document.getElementById('cta-btn-text').textContent = config.cta_text || defaultConfig.cta_text;
+
+    document.getElementById('features-title').textContent = config.features_title || defaultConfig.features_title;
+    document.getElementById('features-title').style.fontFamily = `${font}, Georgia, serif`;
+
+    document.getElementById('sales-title').textContent = config.sales_title || defaultConfig.sales_title;
+    document.getElementById('sales-title').style.fontFamily = `${font}, Georgia, serif`;
+
+    document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+
+    // Apply font to all display headings
+    document.querySelectorAll('.font-display').forEach(el => {
+      el.style.fontFamily = `${font}, Georgia, serif`;
+    });
+
+    // Apply body font size
+    document.querySelectorAll('.font-body, p, span').forEach(el => {
+      if (!el.classList.contains('font-display')) {
+        el.style.fontFamily = `DM Sans, sans-serif`;
+      }
+    });
+
+    // Accent colors throughout
+    document.querySelectorAll('[style*="color: #c9a96e"], [style*="color:#c9a96e"]').forEach(el => {
+      el.style.color = accent;
+    });
+  }
+
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => { applyConfig(config); },
+    mapToCapabilities: (config) => ({
+      recolorables: [
+        { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+        { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+        { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+        { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+        { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } },
+      ],
+      borderables: [],
+      fontEditable: {
+        get: () => config.font_family || defaultConfig.font_family,
+        set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+      },
+      fontSizeable: {
+        get: () => config.font_size || defaultConfig.font_size,
+        set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+      }
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ['hero_title', config.hero_title || defaultConfig.hero_title],
+      ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+      ['cta_text', config.cta_text || defaultConfig.cta_text],
+      ['features_title', config.features_title || defaultConfig.features_title],
+      ['sales_title', config.sales_title || defaultConfig.sales_title],
+      ['footer_text', config.footer_text || defaultConfig.footer_text],
+    ])
+  });
+
+  // Newsletter form
+  document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('newsletter-msg');
+    msg.textContent = 'Dziękujemy! Sprawdź swoją skrzynkę ✨';
+    msg.classList.remove('hidden');
+    e.target.reset();
+    setTimeout(() => msg.classList.add('hidden'), 4000);
+  });
+
+  // Mobile menu
+  document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('hidden');
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('mobile-menu').classList.add('hidden');
+      }
+    });
+  });
+
+  lucide.createIcons();
+</script>
+  </div>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ea32cfcb2845175',t:'MTc3NTgzOTA0Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
